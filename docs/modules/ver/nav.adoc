@@ -1,5 +1,6 @@
 .Ver
 * xref:index.adoc[Overview]
+* xref:changelog.adoc[Changelog]
 * xref:installation.adoc[Installation]
 * xref:usage.adoc[Usage]
 * xref:library.adoc[Library API]

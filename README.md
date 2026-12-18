@@ -59,7 +59,7 @@ ver-gui
 
 ## Changelog
 
-See [CHANGELOG.adoc](./CHANGELOG.adoc).
+See the published changelog at https://docs.devcentr.org/tools/ver/changelog/ (source: [docs/modules/ver/pages/changelog.adoc](docs/modules/ver/pages/changelog.adoc)).
 
 ## License
 
