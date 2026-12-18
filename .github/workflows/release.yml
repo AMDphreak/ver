@@ -35,10 +35,6 @@ jobs:
             asset: ver-macos-arm64
             lib: libver-macos-arm64.a
             lib_glob: '*.a'
-          - os: macos-13
-            asset: ver-macos-x86_64
-            lib: libver-macos-x86_64.a
-            lib_glob: '*.a'
     steps:
       - uses: actions/checkout@v7
       - name: Install D
@@ -112,8 +108,11 @@ jobs:
       - name: Qt paths (macOS)
         if: runner.os == 'macOS'
         run: |
-          echo "PATH=$(brew --prefix qt)/bin:$PATH" >> "$GITHUB_ENV"
-          echo "LIBRARY_PATH=$(brew --prefix qt)/lib:${LIBRARY_PATH:-}" >> "$GITHUB_ENV"
+          QT_PREFIX="$(brew --prefix qt)"
+          echo "PATH=$QT_PREFIX/bin:$PATH" >> "$GITHUB_ENV"
+          echo "LIBRARY_PATH=$QT_PREFIX/lib:${LIBRARY_PATH:-}" >> "$GITHUB_ENV"
+          echo "CPATH=$QT_PREFIX/include:${CPATH:-}" >> "$GITHUB_ENV"
+          echo "DFLAGS=-L-F$QT_PREFIX/lib" >> "$GITHUB_ENV"
       - name: Build GUI
         run: dub build --config=gui --build=release
       - name: Stage

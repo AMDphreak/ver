@@ -33,9 +33,6 @@ jobs:
           - os: macos-latest
             arch: arm64
             config: cli
-          - os: macos-13
-            arch: x86_64
-            config: cli
           - os: ubuntu-latest
             arch: x86_64
             config: library
@@ -50,9 +47,6 @@ jobs:
             config: library
           - os: macos-latest
             arch: arm64
-            config: library
-          - os: macos-13
-            arch: x86_64
             config: library
     steps:
       - uses: actions/checkout@v7
@@ -106,8 +100,10 @@ jobs:
       - name: Qt paths (macOS)
         if: runner.os == 'macOS'
         run: |
-          echo "PATH=$(brew --prefix qt)/bin:$PATH" >> "$GITHUB_ENV"
-          echo "LIBRARY_PATH=$(brew --prefix qt)/lib:${LIBRARY_PATH:-}" >> "$GITHUB_ENV"
-          echo "CPATH=$(brew --prefix qt)/include:${CPATH:-}" >> "$GITHUB_ENV"
+          QT_PREFIX="$(brew --prefix qt)"
+          echo "PATH=$QT_PREFIX/bin:$PATH" >> "$GITHUB_ENV"
+          echo "LIBRARY_PATH=$QT_PREFIX/lib:${LIBRARY_PATH:-}" >> "$GITHUB_ENV"
+          echo "CPATH=$QT_PREFIX/include:${CPATH:-}" >> "$GITHUB_ENV"
+          echo "DFLAGS=-L-F$QT_PREFIX/lib" >> "$GITHUB_ENV"
       - name: Build GUI
         run: dub build --config=gui --build=release
